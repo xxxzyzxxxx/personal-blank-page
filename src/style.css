@@ -1,0 +1,81 @@
+@font-face{font-family:'Marcellus';src:url('/personal-blank-page/public/fonts/marcellus-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+/* Wordmark: top-left, widely tracked Roman capitals, quiet against the sky. */
+.brand{position:fixed;left:30px;top:26px;margin:0;font:400 22px/1 'Marcellus',Georgia,serif;letter-spacing:.5em;color:#d3e6ec;opacity:.86;text-shadow:0 0 22px #6ed3eb48;pointer-events:none;user-select:none;z-index:3}
+@property --sky-top{syntax:"<color>";inherits:true;initial-value:#01030b}
+@property --sky-mid{syntax:"<color>";inherits:true;initial-value:#061022}
+@property --sky-bottom{syntax:"<color>";inherits:true;initial-value:#000205}
+@property --sky-glow{syntax:"<color>";inherits:true;initial-value:#0a2b50}
+@property --sky-x{syntax:"<percentage>";inherits:true;initial-value:50%}
+:root{color-scheme:dark;font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#c9d6df;background:#000;font-synthesis:none;--sky-top:#01030b;--sky-mid:#061022;--sky-bottom:#000205;--sky-glow:#0a2b50;--sky-x:50%}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#000}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 75% 64% at var(--sky-x) 34%,color-mix(in srgb,var(--sky-glow) 52%,transparent),transparent 72%),linear-gradient(155deg,var(--sky-top),var(--sky-mid) 48%,var(--sky-bottom));transition:--sky-top .28s ease,--sky-mid .28s ease,--sky-bottom .28s ease,--sky-glow .28s ease,--sky-x .28s ease;pointer-events:none}
+[hidden]{display:none!important}
+#viewport{width:100%;height:100svh;position:relative;outline:none;touch-action:none;cursor:grab}
+#viewport:active{cursor:grabbing}#viewport>canvas{display:block;width:100%;height:100%}
+#viewport:focus-visible{outline:1px solid #7396aa;outline-offset:-3px}
+#scene-message{position:fixed;top:24px;left:50%;transform:translateX(-50%);max-width:min(90vw,600px);font-size:12px;line-height:1.8;text-align:center;color:#a2b3c4;pointer-events:none}
+#scene-message:empty{display:none}
+.corner-controls{position:fixed;right:28px;bottom:26px;display:flex;align-items:center;gap:18px;z-index:5}
+.toolbar{display:flex;align-items:center;gap:2px;padding:4px 5px;border:1px solid #8bb5d526;border-radius:22px;background:#060a10b8;backdrop-filter:blur(20px);box-shadow:0 12px 36px #0008}
+button,summary{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:16px;background:transparent;color:#aab9c7;cursor:pointer;transition:opacity .18s,background .18s}
+button:hover,summary:hover,details[open]>summary{color:#e0edf7;background:#a5c7e211}
+button[aria-pressed=true]{color:#8ddde3;background:#5dc8db10}button:disabled{opacity:.45;cursor:wait}
+.icon{width:18px;height:18px;opacity:.78;background:#d8e4ec;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat;transition:opacity .18s}
+.camera-icon{--icon:url('/personal-blank-page/public/vendor/iconoir/camera.svg')}.reset-icon{--icon:url('/personal-blank-page/public/vendor/iconoir/refresh.svg')}.settings-icon{--icon:url('/personal-blank-page/public/vendor/iconoir/settings.svg')}
+button:hover .icon,summary:hover .icon,details[open]>summary .icon{opacity:1}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:1px solid #8ac7d4;outline-offset:3px}
+.status{display:flex;align-items:center;gap:8px;font-size:10px;color:#718392;letter-spacing:.3px}
+.status i{width:4px;height:4px;background:#556775;border-radius:50%}
+.status[data-state=off] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.status[data-state=off] i{display:none}
+.status[data-state=dragging] i{background:#89e1d1;box-shadow:0 0 9px #89e1d14d}
+.status[data-state=hand] i{background:#81bbd0}.status[data-state=loading] i{background:#ccb993}.status[data-state=error] i{background:#de9b91}
+details{position:relative}.settings-content{position:absolute;bottom:62px;right:0;width:260px;padding:22px;border:1px solid #c3d9f015;border-radius:16px;background:#101822f5;box-shadow:0 16px 60px #0004;font-size:11px;line-height:1.9;color:#8395a4}
+.settings-content label{display:flex;justify-content:space-between;color:#bdcbd6}.settings-content output{font-variant-numeric:tabular-nums;color:#99ccd6}.settings-content input[type=range]{width:100%;height:3px;margin:21px 0 14px;accent-color:#99ccd6}.settings-content p{margin:13px 0}.settings-content a{color:#8198aa;text-decoration:none;font-size:10px}
+/* Operating notes fold away so the panel opens on just the two controls.
+   The summary overrides the toolbar's icon-button summary rule. */
+.settings-content details.help{position:static;margin:14px 0 12px;border-top:1px solid #ffffff14;padding-top:10px}
+.settings-content details.help summary{display:block;width:auto;height:auto;padding:0;border-radius:0;font-size:11px;letter-spacing:.04em;line-height:1.6;list-style:none;cursor:pointer;color:#99ccd6}
+.settings-content details.help summary::-webkit-details-marker{display:none}
+.settings-content details.help summary::before{content:"›";display:inline-block;margin-right:7px;transition:transform .18s}
+.settings-content details.help[open] summary::before{transform:rotate(90deg)}
+.settings-content details.help p{margin:8px 0 0;font-size:10px;line-height:1.7;color:#8fa3b3}
+.settings-content code{font-size:9px;color:#9cc3ce}
+.toggle-row{align-items:center;padding:11px 0 3px;border-top:1px solid #c3d9f00d;cursor:pointer}.toggle-row input{position:absolute;width:1px;height:1px;opacity:0}.toggle-row i{position:relative;width:30px;height:16px;border:1px solid #9ab8c72e;border-radius:999px;background:#050a10;transition:.2s}.toggle-row i::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#708491;transition:.2s}.toggle-row input:checked+i{border-color:#77d7e05c;background:#2f899552}.toggle-row input:checked+i::after{transform:translateX(14px);background:#a9f2ef;box-shadow:0 0 9px #65e5dc88}.toggle-row input:focus-visible+i{outline:1px solid #8ac7d4;outline-offset:3px}
+.city-label-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.city-label{position:absolute;left:0;top:0;padding-left:14px;color:#d9f7ff;font-size:10px;font-weight:500;line-height:16px;letter-spacing:.08em;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 8px #55c9e477;transform:translateY(-50%);transform-origin:left center;will-change:transform,opacity}.city-label::before{content:"";position:absolute;left:-2px;top:6px;width:5px;height:5px;border:1px solid #d8fbff;border-radius:50%;background:#72dce6;box-shadow:0 0 8px #66dfed}.city-label::after{content:"";position:absolute;left:4px;top:8px;width:7px;height:1px;background:linear-gradient(90deg,#9eeaf1aa,#9eeaf122)}
+.city-label{width:auto;height:28px;padding:0 4px 0 14px;border:0;border-radius:0;background:none;pointer-events:auto;cursor:pointer;text-align:left}.city-label:hover,.city-label.selected{color:#fff;background:none;text-shadow:0 0 10px #92efff}.city-label.selected::before{background:#fff;box-shadow:0 0 12px 3px #82eaffaa}
+.search-glyph{position:relative;width:13px;height:13px;border:1.6px solid currentColor;border-radius:50%;margin:-3px 3px 0 0}.search-glyph::after{content:"";position:absolute;width:7px;height:1.6px;background:currentColor;right:-5px;bottom:-2px;transform:rotate(47deg);border-radius:2px}
+.city-search-panel{position:fixed;right:28px;bottom:91px;z-index:6;width:264px;padding:16px;border:1px solid #9fddec27;border-radius:16px;background:#101922f5;box-shadow:0 16px 60px #0008;backdrop-filter:blur(18px)}.city-search-panel label{display:block;margin-bottom:9px;font-size:10px;color:#9db7c4;letter-spacing:.08em}.city-search-panel input{width:100%;padding:10px 12px;border:1px solid #9cc9dc30;border-radius:9px;background:#07111a;color:#e8faff;font:12px "Segoe UI","Microsoft YaHei",sans-serif;outline:none}.city-search-panel input:focus{border-color:#6bcfdf99}.city-search-results{max-height:244px;overflow:auto;margin-top:8px}.city-search-results button{display:flex;justify-content:space-between;align-items:center;width:100%;height:33px;padding:0 8px;border-radius:7px;color:#d7eaf2;text-align:left;font-size:11px}.city-search-results button small{font-size:9px;color:#718b9b}.city-search-results p{margin:12px 8px;color:#8ca4b1;font-size:11px}
+.city-card{position:fixed;left:50%;top:50%;z-index:5;display:grid;grid-template-columns:96px 1fr;gap:13px;width:270px;padding:13px;border:1px solid #a2d9e735;border-radius:15px;background:#0c1720ed;box-shadow:0 18px 48px #0008;backdrop-filter:blur(18px);pointer-events:auto;transform:translateY(-50%);transition:opacity .18s,transform .32s;opacity:var(--anchor-opacity,1)}.city-card::before{content:"";position:absolute;left:-24px;top:50%;width:24px;height:1px;background:linear-gradient(90deg,#8eeaf111,#8eeaf1bb)}.city-card.place-left{transform:translate(-100%,-50%)}.city-card.place-left::before{left:auto;right:-24px;background:linear-gradient(90deg,#8eeaf1bb,#8eeaf111)}.city-card.place-below{transform:translate(-50%,0)}.city-card.place-below::before{left:50%;top:-38px;width:1px;height:38px;background:linear-gradient(#8eeaf111,#8eeaf1bb)}.city-card.off-globe{opacity:0;pointer-events:none}.landmark-art{display:grid;place-items:center;min-height:100px;border:1px solid #82cbd51f;border-radius:11px;background:radial-gradient(circle at 50% 60%,#2b788040,transparent 68%),linear-gradient(160deg,#10293788,#07101855);color:#a9eff3;overflow:hidden}.landmark-art svg{width:92px;height:68px;filter:drop-shadow(0 0 6px #56dce34d)}.card-content{align-self:center;min-width:0}.city-card h2{margin:4px 18px 6px 0;font-size:16px;font-weight:500;letter-spacing:.08em;color:#ebfaff}.card-time{font-size:23px;line-height:1;font-weight:300;font-variant-numeric:tabular-nums;color:#f4fbff}.card-phase{margin-top:7px;font-size:9px;color:#9bc7d3}.card-phase::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:#e9a56a;vertical-align:1px}.city-card[data-phase=night] .card-phase::before{background:#73aadb}.card-landmark{margin-top:6px;color:#d5b37d;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-close{position:absolute;right:6px;top:5px;width:25px;height:25px;font-size:18px;font-weight:300}
+#video{position:fixed;left:-10000px;top:0;width:2px;height:2px;opacity:0;pointer-events:none;clip-path:inset(50%)}
+.camera-preview{position:fixed;left:26px;bottom:26px;width:168px;aspect-ratio:4/3;border:1px solid #89c9da20;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#0d283044,#04090edb 72%);box-shadow:inset 0 0 30px #4fc9dd0a,0 14px 36px #0008;opacity:.9;pointer-events:none}
+.camera-preview canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
+#status-detail{position:fixed;right:28px;bottom:90px;max-width:320px;margin:0;padding:14px 18px;background:#1d171cf2;border:1px solid #b782792b;border-radius:12px;font-size:12px;line-height:1.8;color:#d5b3ad}
+@media(max-width:600px){.brand{left:16px;top:14px;font-size:15px;letter-spacing:.4em}.corner-controls{right:16px;bottom:16px;gap:10px}.camera-preview{left:16px;bottom:82px;width:120px}.city-card{width:250px;grid-template-columns:86px 1fr}.landmark-art{min-height:92px}.landmark-art svg{width:82px}.city-search-panel{right:16px;bottom:80px}.status{font-size:9px}.settings-content{width:240px}#status-detail{right:16px;bottom:82px;max-width:calc(100vw - 32px)}}
+
+/* Landmark paintings carry the card visually while the information stays compact. */
+.city-card{display:block;width:304px;padding:8px;border-color:#aed9e537;border-radius:14px;background:#0b151eee;box-shadow:0 20px 50px #0009}
+.landmark-art{display:block;width:100%;height:162px;min-height:0;object-fit:cover;object-position:center 42%;border:0;border-radius:9px;background:#13202e}
+.card-content{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;padding:12px 7px 5px}
+.city-card h2{grid-column:1;margin:0 0 1px;font-size:18px}
+.card-time{grid-column:2;font-size:22px}
+.card-phase{grid-column:1;margin-top:4px}
+.card-landmark{grid-column:2;margin-top:4px;text-align:right}
+.card-close{z-index:1;right:15px;top:15px;width:25px;height:25px;border:1px solid #ffffff3b;border-radius:50%;background:#07121ac9;color:#eefaff;text-shadow:0 1px 3px #000}
+/* City switcher sits in the card footer whenever a city is selected. */
+.card-nav{display:flex;gap:6px;margin-top:9px}
+.card-nav button{flex:1;width:auto;height:30px;border:1px solid #8bdce03a;border-radius:9px;background:#0d1b26cc;color:#bfe3ea;font-size:11px;letter-spacing:.06em;cursor:pointer;transition:background .18s,color .18s}
+.card-nav button:hover{background:#2e677266;color:#fff}
+.card-nav button:active{background:#3b7f8c88}
+@media(max-width:600px){.city-card{width:min(270px,calc(100vw - 24px))}.landmark-art{height:138px}.card-content{padding:10px 6px 5px}}
+
+/* Several paintings per city: the card artwork gains arrows and a counter. */
+.art-frame{position:relative}
+.art-nav,.art-count{display:none}
+.city-card.multi .art-nav{display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;padding:0;border:1px solid #ffffff3b;border-radius:50%;background:#07121ac9;color:#eefaff;font-size:17px;line-height:1;cursor:pointer;text-shadow:0 1px 3px #000}
+#art-prev{left:6px}#art-next{right:6px}
+.art-nav:hover{background:#2e6772cc}
+.city-card.multi .art-count{display:inline-block;position:absolute;right:7px;bottom:7px;padding:2px 7px;border-radius:9px;background:#07121acc;color:#cfe7ee;font-size:9px;letter-spacing:.12em;font-variant-numeric:tabular-nums;pointer-events:none}
+#city-landmark-art{transition:opacity .25s ease}
+#city-landmark-art.swapping{opacity:0}
